@@ -1,0 +1,64 @@
+import 'package:flutter/material.dart';
+import '../../core/theme/app_theme.dart';
+import '../home/home_screen.dart';
+import '../products/products_screen.dart';
+import '../cart/cart_screen.dart';
+import '../profile/profile_screen.dart';
+
+class MainShell extends StatefulWidget {
+  const MainShell({super.key});
+
+  @override
+  State<MainShell> createState() => _MainShellState();
+}
+
+class _MainShellState extends State<MainShell> {
+  int _currentIndex = 0;
+
+  final _pages = const [
+    HomeScreen(),
+    ProductsScreen(),
+    CartScreen(),
+    ProfileScreen(),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: _pages[_currentIndex],
+      bottomNavigationBar: _buildBottomBar(),
+    );
+  }
+
+  Widget _buildBottomBar() {
+    return NavigationBar(
+      backgroundColor: Colors.white,
+      indicatorColor: AppTheme.primaryBlue.withValues(alpha: 0.12),
+      selectedIndex: _currentIndex,
+      labelBehavior: NavigationDestinationLabelBehavior.alwaysHide,
+      onDestinationSelected: (i) => setState(() => _currentIndex = i),
+      destinations: const [
+        NavigationDestination(
+          icon: Icon(Icons.home_outlined),
+          selectedIcon: Icon(Icons.home, color: AppTheme.primaryBlue),
+          label: 'Home',
+        ),
+        NavigationDestination(
+          icon: Icon(Icons.grid_view_outlined),
+          selectedIcon: Icon(Icons.grid_view, color: AppTheme.primaryBlue),
+          label: 'Products',
+        ),
+        NavigationDestination(
+          icon: Icon(Icons.shopping_bag_outlined),
+          selectedIcon: Icon(Icons.shopping_bag, color: AppTheme.primaryBlue),
+          label: 'Cart',
+        ),
+        NavigationDestination(
+          icon: Icon(Icons.person_outline),
+          selectedIcon: Icon(Icons.person, color: AppTheme.primaryBlue),
+          label: 'Profile',
+        ),
+      ],
+    );
+  }
+}
